@@ -21,6 +21,7 @@
 // SOFTWARE.
 
 #import "InterstitialAd.h"
+#import "KeyWindowHelper.h"
 #import "os_ios.h"
 
 @implementation InterstitialAd
@@ -53,7 +54,7 @@
 
 - (void)show {
     if (self.interstitial){
-        UIViewController *rootViewController = [[UIApplication sharedApplication] delegate].window.rootViewController;
+        UIViewController *rootViewController = [KeyWindowHelper getRootViewController];
         [self.interstitial presentFromRootViewController:rootViewController];
     }
     else{

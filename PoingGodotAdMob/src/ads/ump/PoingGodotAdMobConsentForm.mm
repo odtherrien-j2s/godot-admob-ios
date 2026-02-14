@@ -21,6 +21,7 @@
 // SOFTWARE.
 
 #import "PoingGodotAdMobConsentForm.h"
+#import "KeyWindowHelper.h"
 
 @implementation PoingGodotAdMobConsentForm
 - (instancetype)initWithUID:(int)UID umpConsentForm:(UMPConsentForm* )umpConsentForm{
@@ -33,7 +34,7 @@
 
 - (void)show {
     if (self.umpConsentForm){
-        UIViewController *rootViewController = [[UIApplication sharedApplication] delegate].window.rootViewController;
+        UIViewController *rootViewController = [KeyWindowHelper getRootViewController];
         [self.umpConsentForm presentFromViewController:rootViewController completionHandler:^(NSError * _Nullable error) {
             NSLog(@"show ump consent form");
             Dictionary formErrorDictionary;

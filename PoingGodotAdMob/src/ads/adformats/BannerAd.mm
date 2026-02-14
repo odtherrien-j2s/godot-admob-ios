@@ -21,6 +21,7 @@
 // SOFTWARE.
 
 #import "BannerAd.h"
+#import "KeyWindowHelper.h"
 
 
 @implementation BannerAd
@@ -36,7 +37,7 @@
         self.bannerView = [[GADBannerView alloc] initWithAdSize:adSize];
         [self addBannerViewToView:self.bannerView];
 
-        UIViewController *rootViewController = [[UIApplication sharedApplication] delegate].window.rootViewController;
+        UIViewController *rootViewController = [KeyWindowHelper getRootViewController];
 
         self.bannerView.adUnitID = [NSString stringWithUTF8String:adUnitId.utf8().get_data()];
         self.bannerView.rootViewController = rootViewController;
@@ -86,14 +87,14 @@
 
 - (void)addBannerViewToView:(GADBannerView *)bannerView {
     bannerView.translatesAutoresizingMaskIntoConstraints = NO;
-    UIViewController *rootViewController = [[UIApplication sharedApplication] delegate].window.rootViewController;
+    UIViewController *rootViewController = [KeyWindowHelper getRootViewController];
     [rootViewController.view addSubview:bannerView];
     //CENTER ON MIDDLE OF SCREEM
     [self updateBannerPositionForAdPosition:static_cast<AdPosition>([self.adPosition intValue])];
 }
 
 - (void)addConstraintForBannerView:(NSLayoutAttribute)attribute toView:(id)toView {
-    UIViewController *rootViewController = [[UIApplication sharedApplication] delegate].window.rootViewController;
+    UIViewController *rootViewController = [KeyWindowHelper getRootViewController];
     [rootViewController.view addConstraint:
      [NSLayoutConstraint constraintWithItem:self.bannerView
                                   attribute:attribute
@@ -106,7 +107,7 @@
 
 - (void)updateBannerPositionForAdPosition:(AdPosition)adPosition {
     NSLog(@"ADPOSITION: %i", adPosition);
-    UIViewController *viewController = [[UIApplication sharedApplication] delegate].window.rootViewController;
+    UIViewController *viewController = [KeyWindowHelper getRootViewController];
     [viewController.view removeConstraints:self.bannerView.constraints];
     
     switch (adPosition) {
@@ -165,7 +166,7 @@
 }
 
 - (void)addConstraintForBannerView:(NSLayoutAttribute)attribute toView:(id)toView attributeConstant:(CGFloat)constant {
-    UIViewController *rootViewController = [[UIApplication sharedApplication] delegate].window.rootViewController;
+    UIViewController *rootViewController = [KeyWindowHelper getRootViewController];
     [rootViewController.view addConstraint:
      [NSLayoutConstraint constraintWithItem:self.bannerView
                                   attribute:attribute

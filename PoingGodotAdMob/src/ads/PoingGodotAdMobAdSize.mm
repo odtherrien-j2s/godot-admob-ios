@@ -21,6 +21,7 @@
 // SOFTWARE.
 
 #import "PoingGodotAdMobAdSize.h"
+#import "KeyWindowHelper.h"
 
 PoingGodotAdMobAdSize *PoingGodotAdMobAdSize::instance = NULL;
 
@@ -105,7 +106,7 @@ void PoingGodotAdMobAdSize::_bind_methods() {
 
 
 CGFloat PoingGodotAdMobAdSize::getAdWidth() {
-    UIView *rootView = [UIApplication sharedApplication].keyWindow.rootViewController.view;
+    UIView *rootView = [KeyWindowHelper getRootViewController].view;
     CGRect frame = rootView.frame;
 
     if (@available(iOS 11.0, *)) {

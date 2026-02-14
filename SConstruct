@@ -133,9 +133,10 @@ else:
         env.Prepend(CXXFLAGS=['-fomit-frame-pointer'])            
 
 env.Append(CPPPATH=[
-    '.', 
-    'godot', 
+    '.',
+    'godot',
     'godot/platform/ios',
+    'PoingGodotAdMob/src/ads/helpers',
 ])
 
 # tweak this if you want to use different folders, or more folders, to store your source code in.

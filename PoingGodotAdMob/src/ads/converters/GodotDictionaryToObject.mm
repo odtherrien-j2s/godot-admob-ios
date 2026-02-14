@@ -21,6 +21,7 @@
 // SOFTWARE.
 
 #import "GodotDictionaryToObject.h"
+#import "KeyWindowHelper.h"
 
 @implementation GodotDictionaryToObject
 
@@ -29,7 +30,7 @@
     int height = (int) adSizeDictionary["height"];
     if (width == 0 && height == 0) { // as the size of smart banner is (0, 0)
         CGRect screenBounds = [UIScreen mainScreen].bounds;
-        CGRect safeFrame = [UIApplication sharedApplication].keyWindow.safeAreaLayoutGuide.layoutFrame;
+        CGRect safeFrame = [KeyWindowHelper getKeyWindow].safeAreaLayoutGuide.layoutFrame;
         if (!CGSizeEqualToSize(safeFrame.size, CGSizeZero)) {
           screenBounds = safeFrame;
         }

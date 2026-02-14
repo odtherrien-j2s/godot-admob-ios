@@ -21,6 +21,7 @@
 // SOFTWARE.
 
 #import "RewardedInterstitialAd.h"
+#import "KeyWindowHelper.h"
 #include "os_ios.h"
 
 @implementation RewardedInterstitialAd
@@ -53,7 +54,7 @@
 
 - (void)show {
     if (self.rewarded){
-        UIViewController *rootViewController = [[UIApplication sharedApplication] delegate].window.rootViewController;
+        UIViewController *rootViewController = [KeyWindowHelper getRootViewController];
         [self.rewarded presentFromRootViewController:rootViewController
                                userDidEarnRewardHandler:^{
              GADAdReward *reward = self.rewarded.adReward;
